@@ -259,6 +259,10 @@ td.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; whit
 td small { display: block; color: var(--muted); font-size: 12px; line-height: 1.5; }
 .bk { display: inline-block; white-space: nowrap; font-weight: 500; text-decoration: none; border: 1px solid var(--accent); border-radius: 6px; padding: 4px 10px; }
 .bk:hover { background: var(--accent); color: #fff; }
+.bk-pick { background: var(--accent); color: #fff; }
+.bk-pick:hover { filter: brightness(1.1); }
+.picked { display: inline-block; font-size: 11px; font-weight: 600; color: #fff; background: var(--trail); border-radius: 4px; padding: 1px 6px; margin-right: 6px; vertical-align: 1px; }
+a.stay-name { font-weight: 600; }
 
 /* Road log */
 .log { list-style: none; margin: 0; padding: 0; display: grid; }
@@ -442,7 +446,7 @@ td small { display: block; color: var(--muted); font-size: 12px; line-height: 1.
 
 <section aria-labelledby="lodging-h">
   <h2 id="lodging-h">住宿</h2>
-  <p class="sec-lede">每晚的入住和退房日期已经填进 Booking.com（酒店）和 Airbnb（整套房子）的搜索链接。下面的筛选条件已经加在链接里，打开后可以在网站上取消。改一下人数和房间数，链接会跟着更新。4 个人建议优先看 Airbnb：一套 2 卧 2 卫通常比两间酒店房便宜，还能做早餐；死亡谷园内和 Tusayan 没有整套出租，订两张 Queen 床的酒店房。</p>
+  <p class="sec-lede">标着「已选」的住处直接链到选好的房源页面，日期跟着出发日期变。其余几晚的入住和退房日期已经填进 Booking.com（酒店）和 Airbnb（整套房子）的搜索链接。下面的筛选条件已经加在链接里，打开后可以在网站上取消。改一下人数和房间数，链接会跟着更新。4 个人建议优先看 Airbnb：一套 2 卧 2 卫通常比两间酒店房便宜，还能做早餐；死亡谷园内和 Tusayan 没有整套出租，订两张 Queen 床的酒店房。</p>
   <div class="filters" aria-label="住宿链接里已加的筛选条件">
     <div class="frow"><span class="fsite">Booking.com</span><span class="fchip">评分 8+</span><span class="fchip">每晚 ≤ CA$500</span><span class="fchip">加元结算</span><span class="fchip">🅿 免费停车</span></div>
     <div class="frow"><span class="fsite">Airbnb</span><span class="fchip">整套房子</span><span class="fchip">2 张床以上</span><span class="fchip">每晚 ≤ CA$500</span><span class="fchip">加元结算</span><span class="fchip">🅿 免费停车</span></div>
@@ -933,7 +937,7 @@ const A_DAYS = [D20, D21, D22, D23_A,
     pts: [["Horseshoe Bend", "Horseshoe Bend, Page, AZ"], ["Page 早餐", "Page, AZ"], ["Glen Canyon Dam Overlook", "Glen Canyon Dam Overlook"], ["Hanging Garden", "Hanging Garden Trailhead, Page, AZ"], ["Upper Antelope Canyon", "Upper Antelope Canyon"], ["Wahweap Overlook", "Wahweap Overlook, Page, AZ"], ["Kayenta 加油", "Kayenta, AZ"], ["Goulding's 住宿", "Goulding's Lodge, Monument Valley"], ["Forrest Gump Point 日落", "Forrest Gump Point"], ["Goulding's 晚餐", "Goulding's Lodge, Monument Valley"]],
     slots: [
       { t: "07:00", k: "hike", name: "Horseshoe Bend Trail 日出", meta: "1.6 mi · 爬升 193 ft · 往返 · 约 1 小时 · 简单 · 日出 ≈07:30", note: "太阳从身后升起，先照亮对面的崖壁，人比傍晚少很多。停车场开放时间以官网为准。", at: "trail/us/arizona/horseshoe-bend-trail", g: "Horseshoe Bend, Page, AZ" },
-      { t: "08:10", k: "meal", name: "早餐：酒店或 Page", note: "圣诞节镇上不少餐厅关门，酒店早餐最稳妥。", g: "Page, AZ", cafes: [{"n": "Hot N Sweet Coffee & Donut", "d": "家庭小店，现做甜甜圈，Yelp 2023 评过全美第 5 的甜甜圈店", "q": "Hot N Sweet Coffee and Donut Shop, 36 S Lake Powell Blvd, Page, AZ"}, {"n": "LP Espresso", "d": "大家说镇上最好的咖啡，有本地面包店的糕点", "q": "LP Espresso, 612 N Navajo Dr, Page, AZ"}, {"n": "Beaver's Home Bakery", "d": "松饼、面包和糕点", "q": "Beaver's Home Bakery, Page, AZ"}], eats: [{"n": "Ranch House Grille", "d": "开得早的美式早餐馆", "q": "Ranch House Grille, 626 N Navajo Dr, Page, AZ"}, {"n": "Rainbow Room", "d": "老式小馆，有每日特价和自家烘焙", "q": "Rainbow Room, Page, AZ"}] },
+      { t: "08:10", k: "meal", name: "早餐：回 Airbnb 自己做", note: "圣诞节镇上不少餐厅关门，在 Airbnb 做最稳妥；平安夜晚饭时顺便买好早餐的材料。也可以去下面的甜甜圈店。", g: "Page, AZ", cafes: [{"n": "Hot N Sweet Coffee & Donut", "d": "家庭小店，现做甜甜圈，Yelp 2023 评过全美第 5 的甜甜圈店", "q": "Hot N Sweet Coffee and Donut Shop, 36 S Lake Powell Blvd, Page, AZ"}, {"n": "LP Espresso", "d": "大家说镇上最好的咖啡，有本地面包店的糕点", "q": "LP Espresso, 612 N Navajo Dr, Page, AZ"}, {"n": "Beaver's Home Bakery", "d": "松饼、面包和糕点", "q": "Beaver's Home Bakery, Page, AZ"}], eats: [{"n": "Ranch House Grille", "d": "开得早的美式早餐馆", "q": "Ranch House Grille, 626 N Navajo Dr, Page, AZ"}, {"n": "Rainbow Room", "d": "老式小馆，有每日特价和自家烘焙", "q": "Rainbow Room, Page, AZ"}] },
       { t: "09:00", k: "hike", name: "Glen Canyon Dam Overlook · Hanging Garden Trail", meta: "观景点 15 分钟 + 步道 1.4 mi · 约 45 分钟 · 简单", note: "两处都在格伦峡谷大坝旁边，离羚羊谷 10 分钟。", at: "trail/us/arizona/hanging-garden-trail", g: "Glen Canyon Dam Overlook" },
       { t: "10:00", k: "sight", name: "Upper Antelope Canyon 向导团", meta: "约 1.5 小时 · 需提前预订 · 订 10:00 左右的团", note: "圣诞节当天是否开团各家说法不一（纳瓦霍公园管理处说节日关闭，也有旅行社说照常开团），一定订明确写着 12/25 营业的那家，订完再打电话确认。停团的话就改去 Lone Rock 湖滩和 Wahweap 多待一会儿。冬天几乎没有光束，但颜色一样好看。", g: "Upper Antelope Canyon" },
       { t: "11:40", k: "sight", name: "Wahweap Overlook · 鲍威尔湖", meta: "约 20 分钟 · 免费", note: "俯瞰 Lake Powell 和 Lone Rock。", g: "Wahweap Overlook, Page, AZ" },
@@ -965,7 +969,7 @@ const A_DAYS = [D20, D21, D22, D23_A,
     leg: ['<span class="shield">I-17</span>', '<span>≈150 mi · 车程约 2h20m</span>', '<span class="tzchip">回多伦多 +2h</span>'],
     pts: [["Flagstaff", "Flagstaff, AZ"], ["Montezuma Castle", "Montezuma Castle National Monument"], ["PHX 还车", "Phoenix Sky Harbor International Airport"]],
     slots: [
-      { t: "06:45", k: "meal", name: "早餐：酒店或 Flagstaff 市区，加满油", g: "Flagstaff, AZ", cafes: [{"n": "Macy's European Coffeehouse & Bakery", "d": "1980 年左右开的老店，招牌是超大肉桂卷和黏黏面包（sticky bun）", "q": "Macy's European Coffeehouse, 14 S Beaver St, Flagstaff, AZ"}, {"n": "Single Speed Coffee Roasters", "d": "自家小批量烘的豆子，拿铁很受好评", "q": "Single Speed Coffee Roasters, Flagstaff, AZ"}] },
+      { t: "06:45", k: "meal", name: "早餐：Airbnb 或 Flagstaff 市区，加满油", g: "Flagstaff, AZ", cafes: [{"n": "Macy's European Coffeehouse & Bakery", "d": "1980 年左右开的老店，招牌是超大肉桂卷和黏黏面包（sticky bun）", "q": "Macy's European Coffeehouse, 14 S Beaver St, Flagstaff, AZ"}, {"n": "Single Speed Coffee Roasters", "d": "自家小批量烘的豆子，拿铁很受好评", "q": "Single Speed Coffee Roasters, Flagstaff, AZ"}] },
       { t: "07:30", k: "move", name: "从 Flagstaff 出发，走 I-17 南下", meta: "到 Montezuma Castle 约 50 分钟 · 日出 ≈07:35", note: "出发前查 az511.gov。I-17 在 Flagstaff 一段海拔约 2,100 m，下雪或路况不好就跳过 Montezuma，直接去机场。" },
       { t: "08:20", k: "sight", name: "Montezuma Castle 国家纪念地", meta: "约 40 分钟 · $10/人，国家公园年票可用 · 8:00 开门", note: "建在崖壁里的五层古印第安人住所，就在 I-17 的 289 号出口，下高速 5 分钟。只能从下面看，不能进去。", g: "Montezuma Castle National Monument" },
       { t: "09:00", k: "move", name: "I-17 继续南下去凤凰城", meta: "约 1h30m · 海拔从约 1,000 m 降到 340 m", note: "凤凰城北边上午可能堵车，这样排比 13:40 起飞多留了约 1 小时余量。" },
@@ -1001,9 +1005,9 @@ const B_DAYS = [D20, D21, D22, D23, D25,
     pts: [["Horseshoe Bend", "Horseshoe Bend, Page, AZ"], ["Page 早餐", "Page, AZ"], ["Glen Canyon Dam Overlook", "Glen Canyon Dam Overlook"], ["Hanging Garden", "Hanging Garden Trailhead, Page, AZ"], ["Upper Antelope Canyon", "Upper Antelope Canyon"], ["Lone Rock Beach", "Lone Rock Beach, Utah"], ["Wahweap Overlook", "Wahweap Overlook, Page, AZ"], ["Page 住宿", "Page, AZ"]],
     slots: A_DAYS[7].slots.filter(x => x.t < "13:00" && !/Wahweap/.test(x.name)).map(x => /午餐/.test(x.name) ? Object.assign({}, x, { name: "午餐：Page", note: "圣诞节营业的餐厅少，提前查好。" }) : x).concat([
       { t: "13:30", k: "sight", name: "Lone Rock Beach · 鲍威尔湖湖边", meta: "约 1.5 小时 · Glen Canyon 门票（国家公园年票可用）", note: "Wahweap 再往北约 15 分钟，湖中间立着一块孤石。车可以开到沙滩上，但软沙别开太远。", g: "Lone Rock Beach, Utah" },
-      { t: "15:15", k: "move", name: "回酒店休息", note: "明天一早要开 4 个半小时回拉斯维加斯。" },
+      { t: "15:15", k: "move", name: "回 Airbnb 休息", note: "明天一早要开 4 个半小时回拉斯维加斯。" },
       { t: "16:30", k: "sight", name: "Wahweap Overlook · 鲍威尔湖日落", meta: "约 45 分钟 · 免费 · 日落 ≈17:15", note: "俯瞰 Lake Powell 和 Lone Rock。", g: "Wahweap Overlook, Page, AZ" },
-      { t: "17:45", k: "meal", name: "圣诞晚餐：Page", note: "圣诞节大多数餐厅关门，酒店餐厅最稳妥，提前订位。", eats: [{"n": "Bonkers Restaurant", "d": "牛排、海鲜和意大利菜，评价超出预期，有早鸟特价", "q": "Bonkers Restaurant, Page, AZ"}, {"n": "State 48 Tavern", "d": "Page 最受欢迎的餐吧之一，家常美式和酒", "q": "State 48 Tavern, Page, AZ"}, {"n": "Sunset 89", "d": "环太平洋 / 波利尼西亚风味", "q": "Sunset 89, Page, AZ"}, {"n": "El Tapatio", "d": "墨西哥菜", "q": "El Tapatio, 25 S Lake Powell Blvd, Page, AZ"}, {"n": "Denny's（保底）", "d": "24 小时、圣诞节也开", "q": "Denny's, 669 Scenic View Rd, Page, AZ"}] }
+      { t: "17:45", k: "meal", name: "圣诞晚餐：Page", note: "圣诞节大多数餐厅关门：可以在 Airbnb 用后院的烤架自己烤，或者提前订位。", eats: [{"n": "Bonkers Restaurant", "d": "牛排、海鲜和意大利菜，评价超出预期，有早鸟特价", "q": "Bonkers Restaurant, Page, AZ"}, {"n": "State 48 Tavern", "d": "Page 最受欢迎的餐吧之一，家常美式和酒", "q": "State 48 Tavern, Page, AZ"}, {"n": "Sunset 89", "d": "环太平洋 / 波利尼西亚风味", "q": "Sunset 89, Page, AZ"}, {"n": "El Tapatio", "d": "墨西哥菜", "q": "El Tapatio, 25 S Lake Powell Blvd, Page, AZ"}, {"n": "Denny's（保底）", "d": "24 小时、圣诞节也开", "q": "Denny's, 669 Scenic View Rd, Page, AZ"}] }
     ]), stay: 5 },
   { d: "28", title: "Page → 拉斯维加斯 ✈ 多伦多",
     leg: ['<span class="shield">US-89</span>', '<span class="shield">I-15</span>', '<span>≈275 mi · 车程约 4h30m</span>', '<span class="tzchip">−1h 回太平洋时间 · 回多伦多 +3h</span>'],
@@ -1018,10 +1022,10 @@ const B_DAYS = [D20, D21, D22, D23, D25,
 
 /* =====================  Plan metadata  ===================== */
 const LODGING_SHARED = [
-  { in: "2026-12-20", out: "2026-12-21", where: "Fairfield by Marriott Inn & Suites Anaheim Los Alamitos", hint: "已选这家：10650 Los Alamitos Blvd，晚上 11 点半左右到，记得告诉酒店会晚到；离 Rocket Lab 约 10 分钟，第二天看完 Rocket Lab 和长滩港再一路往北", ss: "Fairfield by Marriott Inn & Suites Anaheim Los Alamitos" },
-  { in: "2026-12-21", out: "2026-12-22", where: "Best Western Plus Media Center Inn & Suites（Burbank）", hint: "已选这家：3910 W Riverside Dr，免费室内停车、含早餐；晚上 8 点半左右到，第二天一早去 Wonder View 步道看好莱坞标志", ss: "Best Western Plus Media Center Inn & Suites Burbank" },
-  { in: "2026-12-22", out: "2026-12-23", where: "Ridgecrest", hint: "晚上 9 点半左右到，选可以晚到入住的连锁酒店；第二天天亮前出发去死亡谷，比住死亡谷园内便宜一半多", ss: "Ridgecrest, California" },
-  { in: "2026-12-23", out: "2026-12-25", where: "拉斯维加斯 Strip", hint: "晚上 7 点左右才到；住 Bellagio、Caesars 一带最方便步行；注意 resort fee 和停车费", ss: "Las Vegas Strip, Las Vegas" }
+  { in: "2026-12-20", out: "2026-12-21", where: "Fairfield by Marriott Inn & Suites Anaheim Los Alamitos", hint: "已选这家：10650 Los Alamitos Blvd，晚上 11 点半左右到，记得告诉酒店会晚到；离 Rocket Lab 约 10 分钟，第二天看完 Rocket Lab 和长滩港再一路往北", ss: "Fairfield by Marriott Inn & Suites Anaheim Los Alamitos", pick: { site: "Booking.com", url: "https://www.booking.com/hotel/us/fairfield-by-marriott-inn-suites-anaheim-los-alamitos.html" } },
+  { in: "2026-12-21", out: "2026-12-22", where: "Best Western Plus Media Center Inn & Suites（Burbank）", hint: "已选这家：3910 W Riverside Dr，免费室内停车、含早餐；晚上 8 点半左右到，第二天一早去 Wonder View 步道看好莱坞标志", ss: "Best Western Plus Media Center Inn & Suites Burbank", pick: { site: "Booking.com", url: "https://www.booking.com/hotel/us/best-western-media-center-inn-suites.html" } },
+  { in: "2026-12-22", out: "2026-12-23", where: "Holiday Inn Express & Suites Ridgecrest – China Lake", hint: "已选这家：晚上 9 点半左右到，连锁酒店晚到也能入住，免费停车；第二天 5:45 天亮前出发去死亡谷，赶不上酒店早餐，前一晚准备好路上吃的", ss: "Ridgecrest, California", pick: { site: "Booking.com", url: "https://www.booking.com/hotel/us/holiday-inn-express-suites-ridgecrest-china-lake-an-ihg.html" } },
+  { in: "2026-12-23", out: "2026-12-25", where: "Vdara Hotel & Spa（ARIA 旁）", hint: "已选这家：住两晚，第一晚 7 点左右才到。全套房、不设赌场、没有烟味，房里有小厨房；走到 Bellagio 喷泉约 10 分钟，ARIA 的鼎泰丰就在隔壁。房价另收 resort fee，自助停车按天收费", ss: "Las Vegas Strip, Las Vegas", pick: { site: "Booking.com", url: "https://www.booking.com/hotel/us/vdara-spa.html" } }
 ];
 const PARK = {
   griffith: { name: "格里菲斯公园", en: "Griffith Park", date: "12/22", on: true, desc: "好莱坞标志所在的山。Day 2 早上走 Wonder View 步道到 Burbank Peak，从背后看标志。", site: "https://griffithobservatory.org/", at: AT("parks/us/california/griffith-park") },
@@ -1041,11 +1045,11 @@ const PLANS = {
     route: [["LAX", "Los Angeles International Airport"], ["长滩", "Long Beach, CA"], ["Hollywood", "Hollywood, Los Angeles, CA"], ["Ridgecrest", "Ridgecrest, CA"], ["死亡谷", "Furnace Creek, Death Valley, CA"], ["拉斯维加斯", "Las Vegas Strip, NV"], ["胡佛水坝", "Hoover Dam"], ["火焰谷", "Valley of Fire State Park"], ["锡安", "Springdale, UT"], ["布莱斯峡谷", "Sunset Point, Bryce Canyon"], ["马蹄湾", "Horseshoe Bend, Page, AZ"], ["纪念碑谷", "Monument Valley Navajo Tribal Park"], ["大峡谷", "Grand Canyon Village, AZ"], ["PHX", "Phoenix Sky Harbor International Airport"]],
     stops: [["LA", "洛杉矶", "Hollywood, Los Angeles, CA", 11], ["1", "死亡谷", "Furnace Creek, Death Valley, CA", 9], ["2", "拉斯维加斯", "Las Vegas Strip, NV", 12], ["3", "锡安", "Zion National Park, UT", 11], ["4", "布莱斯峡谷", "Sunset Point, Bryce Canyon", 12], ["5", "马蹄湾", "Horseshoe Bend, Page, AZ", 13], ["6", "纪念碑谷", "Monument Valley Navajo Tribal Park", 12], ["7", "大峡谷南缘", "Grand Canyon Village, AZ", 11], ["PHX", "凤凰城 PHX", "Phoenix Sky Harbor International Airport", 11]],
     lodging: LODGING_SHARED.slice(0, -1).concat([
-      { in: "2026-12-23", out: "2026-12-24", where: "拉斯维加斯 Strip", hint: "只住一晚，晚上 7 点左右才到；住 Bellagio、Caesars 一带最方便步行；注意 resort fee 和停车费", ss: "Las Vegas Strip, Las Vegas" },
-      { in: "2026-12-24", out: "2026-12-26", where: "La Verkin 整套 Airbnb（锡安西边）", hint: "住两晚，自己做饭；选有厨房、2 张以上床的整套房子。离 Zion Canyon Hot Springs 几分钟、离锡安南门约 35 分钟，比 Springdale 便宜很多；Hurricane 的 Lin's Fresh Market 买菜", ss: "La Verkin, Utah" },
-      { in: "2026-12-26", out: "2026-12-27", where: "Page", hint: "平安夜傍晚 6 点左右到；离马蹄湾和羚羊谷都在 15 分钟车程内", ss: "Page, Arizona" },
+      { in: "2026-12-23", out: "2026-12-24", where: "Vdara Hotel & Spa（ARIA 旁）", hint: "已选这家：只住一晚，晚上 7 点左右才到。全套房、不设赌场、没有烟味，房里有小厨房；走到 Bellagio 喷泉约 10 分钟，ARIA 的鼎泰丰就在隔壁。房价另收 resort fee，自助停车按天收费", ss: "Las Vegas Strip, Las Vegas", pick: { site: "Booking.com", url: "https://www.booking.com/hotel/us/vdara-spa.html" } },
+      { in: "2026-12-24", out: "2026-12-26", where: "La Verkin 整套房 · Near Zion Remodeled 2BR", hint: "已选这套：住两晚，自己做饭。20 E 420 N，2 卧可住 6 人，有厨房和游戏车库，Booking.com 评分 9.8。离 Zion Canyon Hot Springs 几分钟、离锡安南门约 35 分钟；Hurricane 的 Lin's Fresh Market 买菜。入住时刷 $300 押金，退房后两周内退回", ss: "La Verkin, Utah", pick: { site: "Booking.com", url: "https://www.booking.com/hotel/us/newly-remodeled-getaway-near-zion-national-park.html" } },
+      { in: "2026-12-26", out: "2026-12-27", where: "Page · Powell Driftwood Delight", hint: "已选这套：平安夜傍晚 6 点左右到。2 卧 2 卫的一楼公寓，可住 6 人；厨房齐全，后院有烤架，有洗衣机和烘干机，自己的车位。离马蹄湾和羚羊谷都在 15 分钟车程内", ss: "Page, Arizona", pick: { site: "Airbnb", url: "https://www.airbnb.ca/rooms/39674406" } },
       { in: "2026-12-27", out: "2026-12-28", where: "纪念碑谷 Goulding's Lodge", hint: "公园入口对面，阳台看孤峰；订满了就住南边 25 mi 的 Kayenta", ss: "Monument Valley, Utah" },
-      { in: "2026-12-28", out: "2026-12-29", where: "Flagstaff", hint: "晚上 9 点左右到，选 I-17 / I-40 附近的连锁酒店，第二天上高速方便", ss: "Flagstaff, Arizona" }
+      { in: "2026-12-28", out: "2026-12-29", where: "Flagstaff Look Out · 山坡上的独立 studio", hint: "已选这套：晚上 9 点左右到。Queen 床加一张沙发床，可住 4 人；有厨房、蒸汽淋浴，落地窗看 Flagstaff 景色，自己的车库。房子建在山坡上，进门要走台阶，行李多的话分两趟", ss: "Flagstaff, Arizona", pick: { site: "Airbnb", url: "https://www.airbnb.ca/rooms/654971902435424901" } }
     ]),
     parks: [PARK.griffith, PARK.deva, Object.assign({}, PARK.hoover, { date: "12/24 早上" }),
       { name: "火焰谷州立公园", en: "Valley of Fire SP", date: "12/24 上午", on: true, desc: "大象石、古印第安岩画、Fire Wave 和 White Domes。清晨光线最好、人最少。", site: "https://parks.nv.gov/parks/valley-of-fire", at: AT("parks/us/nevada/valley-of-fire-state-park--2") },
@@ -1063,8 +1067,8 @@ const PLANS = {
     route: [["LAX", "Los Angeles International Airport"], ["长滩", "Long Beach, CA"], ["Hollywood", "Hollywood, Los Angeles, CA"], ["Ridgecrest", "Ridgecrest, CA"], ["死亡谷", "Furnace Creek, Death Valley, CA"], ["拉斯维加斯", "Las Vegas Strip, NV"], ["锡安", "Springdale, UT"], ["布莱斯峡谷", "Sunset Point, Bryce Canyon"], ["马蹄湾", "Horseshoe Bend, Page, AZ"], ["LAS", "Harry Reid International Airport"]],
     stops: [["LA", "洛杉矶", "Hollywood, Los Angeles, CA", 11], ["1", "死亡谷", "Furnace Creek, Death Valley, CA", 9], ["2", "拉斯维加斯", "Las Vegas Strip, NV", 12], ["3", "锡安", "Zion National Park, UT", 11], ["4", "布莱斯峡谷", "Sunset Point, Bryce Canyon", 12], ["5", "马蹄湾", "Horseshoe Bend, Page, AZ", 13], ["LAS", "拉斯维加斯机场", "Harry Reid International Airport", 12]],
     lodging: LODGING_SHARED.concat([
-      { in: "2026-12-25", out: "2026-12-26", where: "La Verkin 整套 Airbnb（锡安西边）", hint: "自己做饭；选有厨房的整套房子。离 Zion Canyon Hot Springs 几分钟、离锡安南门约 35 分钟，比 Springdale 便宜很多", ss: "La Verkin, Utah" },
-      { in: "2026-12-26", out: "2026-12-28", where: "Page", hint: "住两晚，平安夜傍晚到；离马蹄湾和羚羊谷都在 15 分钟车程内", ss: "Page, Arizona" }
+      { in: "2026-12-25", out: "2026-12-26", where: "La Verkin 整套房 · Near Zion Remodeled 2BR", hint: "已选这套：自己做饭。20 E 420 N，2 卧可住 6 人，有厨房和游戏车库，Booking.com 评分 9.8。离 Zion Canyon Hot Springs 几分钟、离锡安南门约 35 分钟；Hurricane 的 Lin's Fresh Market 买菜。入住时刷 $300 押金，退房后两周内退回", ss: "La Verkin, Utah", pick: { site: "Booking.com", url: "https://www.booking.com/hotel/us/newly-remodeled-getaway-near-zion-national-park.html" } },
+      { in: "2026-12-26", out: "2026-12-28", where: "Page · Powell Driftwood Delight", hint: "已选这套：住两晚，平安夜傍晚到（第二晚有没有空房以 Airbnb 页面为准）。2 卧 2 卫的一楼公寓，可住 6 人；厨房齐全，后院有烤架，有洗衣机和烘干机，自己的车位。离马蹄湾和羚羊谷都在 15 分钟车程内", ss: "Page, Arizona", pick: { site: "Airbnb", url: "https://www.airbnb.ca/rooms/39674406" } }
     ]),
     parks: [PARK.griffith, PARK.deva, PARK.redrock, PARK.hoover,
       Object.assign({}, PARK.zion, { date: "12/25–12/26" }),
@@ -1531,11 +1535,11 @@ const BUDGET = {
     "El Segundo, California":    { 2: [150, "LAX 附近连锁酒店（如 Hampton Inn El Segundo），评分 8 分左右"], 4: [200, "套房或两张 Queen 床房（如 Embassy Suites）；只住一晚、到得晚，不值得订 Airbnb"], park: { 2: 25, 4: 25 } },
     "Fairfield by Marriott Inn & Suites Anaheim Los Alamitos": { 2: [150, "Fairfield Inn & Suites Los Alamitos（估算，以订房价格为准）"], 4: [200, "同一家，两张 Queen 床房或套房（估算，以订房价格为准）"], park: { 2: 0, 4: 0 } },
     "Best Western Plus Media Center Inn & Suites Burbank": { 2: [190, "Best Western Plus Media Center（估算，以订房价格为准）"], 4: [260, "同一家，两张 Queen 床房（估算，以订房价格为准）"], park: { 2: 0, 4: 0 } },
-    "Ridgecrest, California":    { 2: [110, "Red Roof Inn、Days Inn 一类连锁酒店，评分 8.2–8.3（含税约 $96–116）"], 4: [125, "两张 Queen 床房（Red Roof Inn、Days Inn 含税约 $116–126；Holiday Inn Express 约 $190）"], park: { 2: 0, 4: 0 } },
-    "Las Vegas Strip, Las Vegas": { 2: [100, "Strip 上 4 星酒店，含 resort fee（平日很便宜）"], 4: [200, "Airbnb 整套 2 卧公寓，Strip 附近"], park: { 2: 20, 4: 20 } },
-    "La Verkin, Utah":           { 2: [150, "La Verkin 整套 Airbnb（含清洁费和税，估算）"], 4: [210, "La Verkin 整套 Airbnb，2 卧以上（含清洁费和税，估算）"], park: { 2: 0, 4: 0 } },
-    "Page, Arizona":             { 2: [150, "酒店，评分 8 分左右"], 4: [275, "Airbnb 整套房子"], park: { 2: 0, 4: 0 } },
-    "Flagstaff, Arizona":        { 2: [220, "连锁酒店，评分 8.5 左右（12/26 是周六，价格偏高）"], 4: [380, "Airbnb 整套，一晚含清洁费约 $275–450"], park: { 2: 0, 4: 0 } },
+    "Ridgecrest, California":    { 2: [156, "Holiday Inn Express Ridgecrest，11/28 在 Booking.com 查：$135 + 税 $21"], 4: [175, "同一家，两张 Queen 床房（估算，以订房价格为准）"], park: { 2: 0, 4: 0 } },
+    "Las Vegas Strip, Las Vegas": { 2: [163, "Vdara 套房，11/28 在 Booking.com 查：$89 + 税和 resort fee $74"], 4: [200, "Vdara 两张 Queen 床的套房（估算，以订房价格为准）"], park: { 2: 20, 4: 20 } },
+    "La Verkin, Utah":           { 2: [250, "已选的 2 卧整套房，11/28 在 Booking.com 查：两晚 $341 + 税费 $160"], 4: [250, "同一套，可住 6 人"], park: { 2: 0, 4: 0 } },
+    "Page, Arizona":             { 2: [236, "Powell Driftwood Delight，11/28 在 Airbnb 查：一晚含费 CA$333"], 4: [236, "同一套，可住 6 人"], park: { 2: 0, 4: 0 } },
+    "Flagstaff, Arizona":        { 2: [317, "Flagstaff Look Out，11/28 在 Airbnb 查：一晚含费 CA$447（原价 CA$488）"], 4: [317, "同一套，可住 4 人"], park: { 2: 0, 4: 0 } },
     "Monument Valley, Utah":     { 2: [195, "Goulding's Lodge，Booking 评分 8.5"], 4: [320, "Goulding's 两张 Queen 床房（附近几乎没有整套 Airbnb）"], park: { 2: 0, 4: 0 } },
     "Williams, Arizona":         { 2: [190, "66 号公路边的酒店，评分 8.5+"], 4: [300, "Airbnb 整套，约 $220–410"], park: { 2: 0, 4: 0 } }
   },
@@ -1669,17 +1673,30 @@ function airbnbUrl(l) {
     // Filters: 2+ beds, up to CA$500 per night, free parking (Airbnb amenity id 9)
     "&min_beds=2&currency=CAD&price_max=500&price_filter_input_type=2&price_filter_num_nights=1&amenities%5B%5D=9";
 }
+// Already-chosen stays link straight to the listing; dates follow the trip start date.
+function pickUrl(l) {
+  const a = document.getElementById("adults").value, c = document.getElementById("children").value, r = document.getElementById("rooms").value;
+  return l.pick.site === "Airbnb"
+    ? l.pick.url + "?check_in=" + l.in + "&check_out=" + l.out + "&adults=" + a + "&children=" + c
+    : l.pick.url + "?checkin=" + l.in + "&checkout=" + l.out + "&group_adults=" + a + "&group_children=" + c + "&no_rooms=" + r + "&selected_currency=CAD";
+}
 function renderLodging() {
   document.getElementById("lodging").innerHTML = P.lodging.map(lodgingAt).map(l => `
     <tr>
       <td class="num">${fmtDate(l.in)}</td>
       <td class="num">${fmtDate(l.out)}</td>
       <td class="num">${nights(l.in, l.out)}</td>
-      <td>${l.where}<small>${l.hint}</small></td>
-      <td><a class="bk" href="${bookingUrl(l)}" target="_blank" rel="noopener">Booking.com ↗</a></td>
-      <td><a class="bk" href="${airbnbUrl(l)}" target="_blank" rel="noopener">Airbnb ↗</a></td>
+      <td>${l.pick ? `<span class="picked">已选</span><a class="stay-name" href="${pickUrl(l)}" target="_blank" rel="noopener">${l.where}</a>` : l.where}<small>${l.hint}</small></td>
+      ${l.pick
+        ? `<td colspan="2"><a class="bk bk-pick" href="${pickUrl(l)}" target="_blank" rel="noopener">打开 ${l.pick.site} 房源 ↗</a></td>`
+        : `<td><a class="bk" href="${bookingUrl(l)}" target="_blank" rel="noopener">Booking.com ↗</a></td>
+      <td><a class="bk" href="${airbnbUrl(l)}" target="_blank" rel="noopener">Airbnb ↗</a></td>`}
     </tr>`).join("");
-  document.querySelectorAll("[data-stay]").forEach(a => { a.href = bookingUrl(lodgingAt(P.lodging[+a.dataset.stay])); });
+  document.querySelectorAll("[data-stay]").forEach(a => {
+    const l = lodgingAt(P.lodging[+a.dataset.stay]);
+    a.href = l.pick ? pickUrl(l) : bookingUrl(l);
+    a.textContent = l.pick ? l.pick.site + " 房源 ↗" : "Booking.com 搜索 ↗";
+  });
 }
 
 const flightUrl = (from, to, iso) => "https://www.google.com/travel/flights?q=" + enc("Flights to " + to + " from " + from + " on " + iso + " one way") + "&curr=CAD&hl=zh-CN";
