@@ -454,7 +454,7 @@ a.stay-name { font-weight: 600; }
 
 <section aria-labelledby="lodging-h">
   <h2 id="lodging-h">住宿</h2>
-  <p class="sec-lede">标着「已选」的住处直接链到选好的房源页面，日期跟着出发日期变。其余几晚的入住和退房日期已经填进 Booking.com（酒店）和 Airbnb（整套房子）的搜索链接。每晚都附 Expedia 链接；点「Expedia 比价」可以看同一晚的其他选项和价格。下面的筛选条件已经加在链接里，打开后可以在网站上取消。改一下人数和房间数，链接会跟着更新。4 个人建议优先看 Airbnb：一套 2 卧 2 卫通常比两间酒店房便宜，还能做早餐；死亡谷园内和 Tusayan 没有整套出租，订两张 Queen 床的酒店房。</p>
+  <p class="sec-lede">标着「已选」的住处，点名字直接打开选好的房源页面，日期跟着出发日期变。每晚的入住和退房日期都已经填进右边 Booking.com（酒店）和 Airbnb（整套房子）的搜索链接，方便再比一比。每晚都附 Expedia 链接；点「Expedia 比价」可以看同一晚的其他选项和价格。下面的筛选条件已经加在链接里，打开后可以在网站上取消。改一下人数和房间数，链接会跟着更新。4 个人建议优先看 Airbnb：一套 2 卧 2 卫通常比两间酒店房便宜，还能做早餐；死亡谷园内和 Tusayan 没有整套出租，订两张 Queen 床的酒店房。</p>
   <div class="filters" aria-label="住宿链接里已加的筛选条件">
     <div class="frow"><span class="fsite">Booking.com</span><span class="fchip">评分 8+</span><span class="fchip">每晚 ≤ CA$500</span><span class="fchip">加元结算</span><span class="fchip">🅿 免费停车</span></div>
     <div class="frow"><span class="fsite">Expedia</span><span class="fchip">加元结算</span><span class="fchip">已选的酒店直接筛出这一家</span></div>
@@ -1710,18 +1710,13 @@ function renderLodging() {
       <td class="num">${fmtDate(l.in)}</td>
       <td class="num">${fmtDate(l.out)}</td>
       <td class="num">${nights(l.in, l.out)}</td>
-      <td>${l.pick ? `<span class="picked">已选</span><a class="stay-name" href="${pickUrl(l)}" target="_blank" rel="noopener">${l.where}</a>` : l.where}<small>${l.hint}</small>${cmpHtml(l)}</td>
-      ${l.pick
-        ? `<td colspan="2"><a class="bk bk-pick" href="${pickUrl(l)}" target="_blank" rel="noopener">打开 ${l.pick.site} 房源 ↗</a></td>`
-        : `<td><a class="bk" href="${bookingUrl(l)}" target="_blank" rel="noopener">Booking.com ↗</a></td>
-      <td><a class="bk" href="${airbnbUrl(l)}" target="_blank" rel="noopener">Airbnb ↗</a></td>`}
+      <td>${l.pick ? `<span class="picked">已选</span><a class="stay-name" href="${pickUrl(l)}" target="_blank" rel="noopener" title="打开已选的 ${l.pick.site} 房源">${l.where} ↗</a>` : l.where}<small>${l.hint}</small>${cmpHtml(l)}</td>
+      <td><a class="bk" href="${bookingUrl(l)}" target="_blank" rel="noopener">Booking.com ↗</a></td>
+      <td><a class="bk" href="${airbnbUrl(l)}" target="_blank" rel="noopener">Airbnb ↗</a></td>
       <td><a class="bk" href="${expediaUrl(l)}" target="_blank" rel="noopener">Expedia ↗</a></td>
     </tr>`).join("");
-  document.querySelectorAll("[data-stay]").forEach(a => {
-    const l = lodgingAt(P.lodging[+a.dataset.stay]);
-    a.href = l.pick ? pickUrl(l) : bookingUrl(l);
-    a.textContent = l.pick ? l.pick.site + " 房源 ↗" : "Booking.com 搜索 ↗";
-  });
+  document.querySelectorAll("[data-stay]").forEach(a => { a.href = bookingUrl(lodgingAt(P.lodging[+a.dataset.stay])); });
+  document.querySelectorAll("[data-stay-pick]").forEach(a => { a.href = pickUrl(lodgingAt(P.lodging[+a.dataset.stayPick])); });
 }
 
 const flightUrl = (from, to, iso) => "https://www.google.com/travel/flights?q=" + enc("Flights to " + to + " from " + from + " on " + iso + " one way") + "&curr=CAD&hl=zh-CN";
@@ -1777,7 +1772,9 @@ function renderDays() {
     let stay = "";
     if (day.stay !== null) {
       const l = lodgingAt(P.lodging[day.stay]);
-      stay = `<div class="stay">今晚住：<b>${l.where}</b><span class="num">${fmtDate(l.in)} → ${fmtDate(l.out)} · ${nights(l.in, l.out)} 晚</span><a data-stay="${day.stay}" target="_blank" rel="noopener">Booking.com 搜索 ↗</a></div>`;
+      stay = l.pick
+        ? `<div class="stay">今晚住：<b><a class="stay-name" data-stay-pick="${day.stay}" target="_blank" rel="noopener" title="打开已选的 ${l.pick.site} 房源">${l.where} ↗</a></b><span class="num">${fmtDate(l.in)} → ${fmtDate(l.out)} · ${nights(l.in, l.out)} 晚</span></div>`
+        : `<div class="stay">今晚住：<b>${l.where}</b><span class="num">${fmtDate(l.in)} → ${fmtDate(l.out)} · ${nights(l.in, l.out)} 晚</span><a data-stay="${day.stay}" target="_blank" rel="noopener">Booking.com 搜索 ↗</a></div>`;
     }
     return `<li class="dayitem" id="dcard-${i}" data-i="${i}">
       <button type="button" class="dayhead" id="day-${i}" data-sel data-day="${i}" aria-expanded="false" aria-controls="dbody-${i}">
