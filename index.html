@@ -257,6 +257,14 @@ tr:last-child td { border-bottom: 0; }
 th { font: 500 11px/1.2 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 td.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
 td small { display: block; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.cmp { margin-top: 6px; font-size: 12px; }
+.cmp summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+.cmp p { margin: 6px 0; line-height: 1.5; }
+.cmp ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; }
+.cmp li { display: flex; flex-wrap: wrap; gap: 2px 10px; padding: 3px 8px; border-radius: 6px; background: var(--surface); }
+.cmp li.on { background: var(--trail-soft); font-weight: 600; }
+.cmp li em { flex-basis: 100%; font-style: normal; color: var(--muted); font-weight: 400; }
+.cmp .cmp-note { color: var(--muted); }
 .bk { display: inline-block; white-space: nowrap; font-weight: 500; text-decoration: none; border: 1px solid var(--accent); border-radius: 6px; padding: 4px 10px; }
 .bk:hover { background: var(--accent); color: #fff; }
 .bk-pick { background: var(--accent); color: #fff; }
@@ -446,9 +454,10 @@ a.stay-name { font-weight: 600; }
 
 <section aria-labelledby="lodging-h">
   <h2 id="lodging-h">住宿</h2>
-  <p class="sec-lede">标着「已选」的住处直接链到选好的房源页面，日期跟着出发日期变。其余几晚的入住和退房日期已经填进 Booking.com（酒店）和 Airbnb（整套房子）的搜索链接。下面的筛选条件已经加在链接里，打开后可以在网站上取消。改一下人数和房间数，链接会跟着更新。4 个人建议优先看 Airbnb：一套 2 卧 2 卫通常比两间酒店房便宜，还能做早餐；死亡谷园内和 Tusayan 没有整套出租，订两张 Queen 床的酒店房。</p>
+  <p class="sec-lede">标着「已选」的住处直接链到选好的房源页面，日期跟着出发日期变。其余几晚的入住和退房日期已经填进 Booking.com（酒店）和 Airbnb（整套房子）的搜索链接。每晚都附 Expedia 链接；点「Expedia 比价」可以看同一晚的其他选项和价格。下面的筛选条件已经加在链接里，打开后可以在网站上取消。改一下人数和房间数，链接会跟着更新。4 个人建议优先看 Airbnb：一套 2 卧 2 卫通常比两间酒店房便宜，还能做早餐；死亡谷园内和 Tusayan 没有整套出租，订两张 Queen 床的酒店房。</p>
   <div class="filters" aria-label="住宿链接里已加的筛选条件">
     <div class="frow"><span class="fsite">Booking.com</span><span class="fchip">评分 8+</span><span class="fchip">每晚 ≤ CA$500</span><span class="fchip">加元结算</span><span class="fchip">🅿 免费停车</span></div>
+    <div class="frow"><span class="fsite">Expedia</span><span class="fchip">加元结算</span><span class="fchip">已选的酒店直接筛出这一家</span></div>
     <div class="frow"><span class="fsite">Airbnb</span><span class="fchip">整套房子</span><span class="fchip">2 张床以上</span><span class="fchip">每晚 ≤ CA$500</span><span class="fchip">加元结算</span><span class="fchip">🅿 免费停车</span></div>
   </div>
   <div class="party">
@@ -464,7 +473,7 @@ a.stay-name { font-weight: 600; }
   </div>
   <div class="table-wrap">
     <table>
-      <thead><tr><th>入住</th><th>退房</th><th>晚数</th><th>住哪里</th><th>酒店</th><th>整套房子</th></tr></thead>
+      <thead><tr><th>入住</th><th>退房</th><th>晚数</th><th>住哪里</th><th>酒店</th><th>整套房子</th><th>比价</th></tr></thead>
       <tbody id="lodging"></tbody>
     </table>
   </div>
@@ -1673,6 +1682,21 @@ function airbnbUrl(l) {
     // Filters: 2+ beds, up to CA$500 per night, free parking (Airbnb amenity id 9)
     "&min_beds=2&currency=CAD&price_max=500&price_filter_input_type=2&price_filter_num_nights=1&amenities%5B%5D=9";
 }
+/* Expedia comparison, checked 2026-11-28 on expedia.ca for plan A's dates, 2 adults: CAD per night incl. taxes and fees. */
+const LODGING_CMP = {"Fairfield by Marriott Inn & Suites Anaheim Los Alamitos": {"area": "Los Alamitos, California", "v": "Expedia 上搜不到这家，只能在 Booking.com 或万豪官网订。附近同价位、Expedia 上有的：", "items": [["Courtyard by Marriott Cypress Anaheim/Orange County", 8.8, 192, "往东几公里，同是万豪系"], ["Holiday Inn Express & Suites Hawaiian Gardens", 9.0, 204, "评分更高，在 Los Alamitos 北边"], ["Best Western Los Alamitos Inn & Suites", 8.6, 231, "就在 Los Alamitos"], ["Hampton Inn Long Beach Airport", 9.2, 266, "就在长滩机场旁边，离 Rocket Lab 最近，但贵一些"]]}, "Best Western Plus Media Center Inn & Suites Burbank": {"area": "Burbank, California", "hotel": "Best Western Plus Media Center", "v": "这家在 Expedia 上要 CA$334，比 Booking.com 的估价（约 CA$268）贵；同一带评分更高又更便宜的是 Hotel Burbank。Best Western 的好处是免费室内停车和早餐，换别家先看停车费和含不含早餐。", "items": [["Best Western Plus Media Center（已选）", 8.4, 334, "免费室内停车、含早餐", 1], ["Hotel Burbank", 9.0, 244, "便宜约 CA$90，评分更高"], ["Hilton Garden Inn Burbank Los Angeles", 8.6, 278, ""], ["Hampton Inn & Suites Los Angeles Burbank Airport", 8.8, 279, "在机场旁边，离 Wonder View 步道远一点"]]}, "Ridgecrest, California": {"area": "Ridgecrest, California", "hotel": "Holiday Inn Express", "v": "Holiday Inn Express 在两个网站上价格一样（约 CA$220），评分 9.0。想省钱可以换 America Inn & Suites，便宜一半；反正第二天 5:45 就走，只是睡一觉。", "items": [["Holiday Inn Express & Suites Ridgecrest（已选）", 9.0, 223, "", 1], ["TownePlace Suites by Marriott Ridgecrest", 9.6, 293, "新开的全套房酒店，带厨房、含早餐"], ["America Inn & Suites", 8.8, 117, "便宜一半，评分也不错"], ["Clarion Pointe Ridgecrest", 8.0, 73, "最便宜，含早餐"]]}, "Las Vegas Strip, Las Vegas": {"area": "Las Vegas Strip, Las Vegas, Nevada", "hotel": "Vdara", "v": "Vdara 在两个网站上价格一样（约 CA$230，含税和 resort fee），这个价在 Strip 中段算便宜的。拉斯维加斯有的酒店 resort fee 到店才收，比价时看清总价。", "items": [["Vdara Hotel & Spa（已选）", 8.8, 232, "不设赌场、没有烟味，有小厨房", 1], ["Caesars Palace", 8.2, 211, "便宜一点，有赌场"], ["ARIA Resort & Casino", 8.8, 248, "隔壁，有赌场"], ["Bellagio", 9.0, 321, "喷泉就在门口，贵约 CA$90"], ["Excalibur", 8.2, 83, "Strip 南头最便宜的，走到中段要 20 分钟以上"]]}, "La Verkin, Utah": {"area": "La Verkin, Utah", "v": "附近的酒店每晚便宜一半以上，但没有厨房。2 个人住酒店更省；4 个人一套房子就够，或者想自己做饭、省餐费，就住这套房子。", "items": [["Near Zion Remodeled 2BR（已选，Booking.com）", 9.8, 353, "2 卧可住 6 人，有厨房", 1], ["Holiday Inn La Verkin Zion Park", 9.4, 159, ""], ["La Quinta Inn & Suites La Verkin", 9.4, 151, ""], ["Zion Vacation Cabins", 9.6, 142, "小木屋"], ["Best Western Plus Zion West", 9.0, 137, ""], ["Ramada La Verkin", 7.6, 84, "最便宜，评分一般"]]}, "Page, Arizona": {"area": "Page, Arizona", "v": "Page 的酒店便宜一半。选 Airbnb 是因为平安夜和圣诞节餐厅大多关门，房子里可以自己做饭、用烤架烤肉。", "items": [["Powell Driftwood Delight（已选，Airbnb）", null, 333, "2 卧 2 卫，有厨房和烤架", 1], ["Wingate by Wyndham Page Lake Powell", 8.8, 162, ""], ["Garner Hotel Page", 8.8, 159, ""], ["Holiday Inn Express & Suites Page", 8.6, 165, ""], ["Clarion Inn Page", 8.4, 125, ""]]}, "Monument Valley, Utah": {"area": "Monument Valley, Utah", "hotel": "Goulding", "v": "Goulding's 在 Expedia 上要 CA$340，比 Booking.com（约 CA$283）贵，在 Booking.com 订。公园里面的 The View Hotel 在 Expedia 上搜不到，要去它的官网订。", "items": [["Goulding's Lodge（已选）", 9.0, 340, "Expedia 价格；Booking.com 约 CA$283", 1], ["Hampton Inn Kayenta", 9.0, 245, "南边 25 mi，看不到孤峰，但第二天去大峡谷顺路"], ["Kayenta Monument Valley Inn", 7.4, 275, ""]]}, "Flagstaff, Arizona": {"area": "Flagstaff, Arizona", "v": "这晚 Airbnb 比酒店贵一倍多。想省钱可以换 Sonesta ES Suites，也是带厨房的套房。", "items": [["Flagstaff Look Out（已选，Airbnb）", null, 447, "带厨房和车库的 studio", 1], ["Sonesta ES Suites Flagstaff", 8.2, 197, "带厨房的套房"], ["Hotel Monte Vista", 8.0, 200, "市中心 1927 年的老酒店"], ["Twin Arrows Navajo Casino Resort", 9.4, 247, "在城东约 20 mi 的 I-40 边上，第二天去凤凰城要多开一段"], ["Little America Flagstaff", 9.8, 527, "评分最高，最贵"]]}};
+function expediaUrl(l) {
+  const a = document.getElementById("adults").value, r = document.getElementById("rooms").value, x = LODGING_CMP[l.ss] || {};
+  // expedia.ca prices in CAD; hotelName narrows the list to the chosen hotel when it is on Expedia
+  return "https://www.expedia.ca/Hotel-Search?destination=" + enc(x.area || l.ss) + "&startDate=" + l.in + "&endDate=" + l.out +
+    "&adults=" + a + "&rooms=" + r + (x.hotel ? "&hotelName=" + enc(x.hotel) : "") + "&sort=RECOMMENDED";
+}
+function cmpHtml(l) {
+  const x = LODGING_CMP[l.ss];
+  if (!x) return "";
+  return `<details class="cmp"><summary>Expedia 比价：其他选项</summary><p>${x.v}</p><ul>${x.items.map(i =>
+    `<li${i[4] ? ' class="on"' : ""}><span>${i[0]}</span><span class="num">${i[1] ? "★ " + i[1].toFixed(1) + " · " : ""}CA$${i[2]}/晚</span>${i[3] ? `<em>${i[3]}</em>` : ""}</li>`).join("")}</ul>
+    <p class="cmp-note">11/28 在 expedia.ca 按方案 A 的日期查，2 位成人，含税每晚（La Verkin 是两晚总价除以 2）。</p></details>`;
+}
 // Already-chosen stays link straight to the listing; dates follow the trip start date.
 function pickUrl(l) {
   const a = document.getElementById("adults").value, c = document.getElementById("children").value, r = document.getElementById("rooms").value;
@@ -1686,11 +1710,12 @@ function renderLodging() {
       <td class="num">${fmtDate(l.in)}</td>
       <td class="num">${fmtDate(l.out)}</td>
       <td class="num">${nights(l.in, l.out)}</td>
-      <td>${l.pick ? `<span class="picked">已选</span><a class="stay-name" href="${pickUrl(l)}" target="_blank" rel="noopener">${l.where}</a>` : l.where}<small>${l.hint}</small></td>
+      <td>${l.pick ? `<span class="picked">已选</span><a class="stay-name" href="${pickUrl(l)}" target="_blank" rel="noopener">${l.where}</a>` : l.where}<small>${l.hint}</small>${cmpHtml(l)}</td>
       ${l.pick
         ? `<td colspan="2"><a class="bk bk-pick" href="${pickUrl(l)}" target="_blank" rel="noopener">打开 ${l.pick.site} 房源 ↗</a></td>`
         : `<td><a class="bk" href="${bookingUrl(l)}" target="_blank" rel="noopener">Booking.com ↗</a></td>
       <td><a class="bk" href="${airbnbUrl(l)}" target="_blank" rel="noopener">Airbnb ↗</a></td>`}
+      <td><a class="bk" href="${expediaUrl(l)}" target="_blank" rel="noopener">Expedia ↗</a></td>
     </tr>`).join("");
   document.querySelectorAll("[data-stay]").forEach(a => {
     const l = lodgingAt(P.lodging[+a.dataset.stay]);
