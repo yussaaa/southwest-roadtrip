@@ -163,6 +163,12 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 2px solid
 .htag { font: 500 10px/1 var(--font-mono); padding: 3px 5px; border-radius: 3px; background: var(--tz-bg); color: var(--tz); }
 .htag.warn { background: var(--accent); color: #fff; }
 .htag.new { background: var(--accent-soft); color: var(--accent); }
+.htag.tz { font-weight: 700; border: 1px solid var(--tz); }
+.slot-tz { display: inline-block; margin-left: 6px; font-size: 10px; padding: 3px 6px; vertical-align: 1px; }
+.tz-note { font-size: 12px; line-height: 1.55; color: var(--tz); background: var(--tz-bg); border-radius: 6px; padding: 8px 10px; margin: 8px 0; }
+.tz-note ul { margin: 4px 0; padding-left: 0; list-style: none; }
+.tz-note li b { display: inline-block; min-width: 52px; }
+.tz-note small { display: block; color: var(--ink, inherit); opacity: .8; }
 .daybody { padding: 14px 18px 18px; display: grid; gap: 12px; border-top: 1px solid var(--line); }
 .daybody .leg { font-size: 12px; }
 .alert { font-size: 13px; line-height: 1.55; padding: 7px 10px; border-radius: 6px; background: var(--tz-bg); }
@@ -404,6 +410,7 @@ tr.is-booked td:first-child { box-shadow: inset 4px 0 0 var(--accent); }
     <p class="lede" id="lede"></p>
     <ul class="stats" id="stats"></ul>
     <div class="side-note" id="season-note" hidden></div>
+    <div class="tz-note" id="tz-note"></div>
     <p class="style-note">每天都按上面的旅行风格排：日出前后出发，沿途景点都停，午饭和晚饭（紫色）排进时间表，去机场前比估算多留约 1 小时。</p>
     <div class="side-actions">
       <span>点某一天，右边地图就标出那天的点。时间都是当地时间。</span>
@@ -791,7 +798,7 @@ const D20 = { d: "20", evening: true, isNew: true, title: "周五下班 · 多�
   pts: [["LAX", "Los Angeles International Airport"], ["Los Alamitos 住宿", "Fairfield by Marriott Inn & Suites Anaheim Los Alamitos, 10650 Los Alamitos Blvd, Los Alamitos, CA"]],
   slots: [
     { t: "16:00", k: "move", name: "到多伦多 Pearson 机场", meta: "起飞前 3 小时", note: "飞美国要在多伦多先过美国海关（预清关），周五晚上加上圣诞前出行高峰，排队会很长，所以留足 3 小时。过关后在航站楼吃晚饭。" },
-    { t: "19:00", k: "move", name: "Air Canada 直飞洛杉矶", meta: "19:00 → 21:34（洛杉矶时间）· 约 5h34m" },
+    { t: "19:00", k: "move", tz: "落地是洛杉矶时间 · 比多伦多慢 3h", name: "Air Canada 直飞洛杉矶", meta: "19:00 → 21:34（洛杉矶时间）· 约 5h34m" },
     { t: "21:35", k: "move", name: "抵达 LAX，取行李，去租车中心取车", meta: "留约 1 小时", note: "已经在多伦多过了海关，落地就是国内到达。租车中心在机场外，要坐接驳车。LAX 的大租车公司大多 24 小时营业，订车时确认一下，并填上航班号，晚点也会给你留车。单程租车，在 PHX 或 LAS 还车。", g: "Los Angeles International Airport" },
     { t: "22:45", k: "move", name: "开到 Fairfield Inn & Suites Anaheim Los Alamitos 住下", meta: "约 35–40 分钟 · I-405 南下 → I-605 · 到达 ≈23:25", note: "酒店在 10650 Los Alamitos Blvd，长滩东边一点，晚上路上不堵。离明早第一站 Rocket Lab 只有 10 分钟左右。行李拿进房间，别过夜留在车里。", g: "Fairfield by Marriott Inn & Suites Anaheim Los Alamitos, 10650 Los Alamitos Blvd, Los Alamitos, CA" }
   ], stay: 0 };
@@ -907,7 +914,7 @@ const A_DAYS = [D20, D21, D22, D23_A,
       { t: "11:40", k: "hike", name: "Fire Wave · White Domes · Seven Wonders 环线", meta: "3.2 mi · 爬升 387 ft · 环线 · 约 2 小时 · 中等", note: "一次走完波浪纹砂岩、白色穹顶和一段窄缝峡谷。White Domes 夏季高温时会封闭，12 月一般开放，出发前看官网。", at: "trail/us/nevada/fire-wave-white-domes-seven-wonders-loop", g: "Fire Wave Trailhead, Valley of Fire State Park" },
       { t: "13:40", k: "move", name: "从北门出园，开往 Overton", meta: "约 25 分钟" },
       { t: "14:05", k: "meal", name: "午餐：Overton 小镇", note: "火焰谷里没有餐厅，午饭比较晚，上午在车上垫点零食。", g: "Overton, NV", eats: [{"n": "Cablp（原 Lost City Cafe）", "d": "1938 年开的老餐馆，现在是魔术师 Criss Angel 的店，汉堡和披萨；只在周四到周日营业", "q": "Cablp, Overton, NV"}, {"n": "La Fonda Mexican Food", "d": "小镇上评价很好的墨西哥菜，分量足", "q": "La Fonda Mexican Food, Overton, NV"}, {"n": "The Inside Scoop", "d": "美式简餐加自制冰淇淋和奶昔；周一到周六 11:00–20:00，周日不开", "q": "The Inside Scoop, Overton, NV"}] },
-      { t: "14:50", k: "move", name: "回 I-15 北上，经 St. George 到 Hurricane", meta: "≈95 mi · 约 1h35m · 进入犹他后拨快 1 小时，到达 ≈17:25 山地时间", note: "从 I-15 的 16 号出口转 UT-9 往东就是 Hurricane 和 La Verkin，比原来开到 Springdale 少半小时。日落 ≈17:10 时大概在 St. George 附近。原来傍晚的 Kolob Canyons 这次不去（见「备选」）。" },
+      { t: "14:50", k: "move", tz: "进犹他 · 手表 +1h", name: "回 I-15 北上，经 St. George 到 Hurricane", meta: "≈95 mi · 约 1h35m · 进入犹他后拨快 1 小时，到达 ≈17:25 山地时间", note: "从 I-15 的 16 号出口转 UT-9 往东就是 Hurricane 和 La Verkin，比原来开到 Springdale 少半小时。日落 ≈17:10 时大概在 St. George 附近。原来傍晚的 Kolob Canyons 这次不去（见「备选」）。" },
       { t: "16:00", k: "sight", hl: true, name: "🎟 查 Angels Landing 抽签结果（邮件）", meta: "山地时间 16:00 后（拉斯维加斯时间 15:00）", note: "大概在 St. George 附近收到。中签的话许可会发到申请人的账号里，明天上山前要能出示（截图或打印），而且不能改日期、不能换人。没中签就照原计划只走到 Scout Lookout。" },
       { t: "17:30", k: "move", name: "Hurricane：Lin's Fresh Market 买菜", meta: "约 40 分钟 · 就在 UT-9 路边", note: "一次买齐两晚的晚饭、两顿早饭和两天的路上午饭（锡安一天、平安夜去布莱斯一天，那天很多店提早关门）。也买好水、零食和明早的咖啡。镇上另有 Walmart 和 Family Dollar。", g: "Lin's Fresh Market, 1120 W State St, Hurricane, UT" },
       { t: "18:20", k: "meal", name: "入住 Zion Oasis Rentals，自己做晚饭", meta: "超市过去约 5 分钟 · 没有前台，用提前拿到的密码进门", note: "第一晚简单一点：火锅、煎牛排或意面都快。顺便把明天的午饭三明治做好放冰箱。", g: "Zion Oasis Rentals, 486 E 800 N, Hurricane, UT", eats: [{"n": "River Rock Roasting Company", "d": "La Verkin 镇上的咖啡馆兼披萨店，露台正对 Virgin River 峡谷；不想做饭时的备选", "q": "River Rock Roasting Company, La Verkin, UT"}, {"n": "Hurricane 镇上的快餐和墨西哥菜", "d": "UT-9（State St）沿路有不少，太累就买现成的回去吃", "q": "restaurants, State St, Hurricane, UT"}] }
@@ -988,7 +995,7 @@ const A_DAYS = [D20, D21, D22, D23_A,
       { t: "10:30", k: "move", name: "PHX 租车中心还车（先加满油），坐 Sky Train 到航站楼", meta: "留 30–45 分钟", g: "Phoenix Sky Harbor International Airport" },
       { t: "11:15", k: "move", name: "托运行李、过安检", meta: "起飞前约 2 小时到航站楼" },
       { t: "12:00", k: "meal", name: "午餐：航站楼里（过安检后）" },
-      { t: "13:40", k: "move", name: "Air Canada Rouge 直飞回多伦多", meta: "13:40 → 19:45 · 约 4h05m", note: "晚饭在飞机上或落地后吃。同一天 Porter 13:25 的直飞更便宜（基础票价约 CA$435），见下方「机票」。" }
+      { t: "13:40", k: "move", tz: "落地是多伦多时间 · +2h", name: "Air Canada Rouge 直飞回多伦多", meta: "13:40 → 19:45 · 约 4h05m", note: "晚饭在飞机上或落地后吃。同一天 Porter 13:25 的直飞更便宜（基础票价约 CA$435），见下方「机票」。" }
     ], stay: null }
 ];
 
@@ -998,7 +1005,7 @@ const B_DAYS = [D20, D21, D22, D23, D25,
     leg: ['<span class="shield">I-15</span>', '<span class="shield">UT-9</span>', '<span>≈190 mi · 车程约 3h15m</span>', '<span class="tzchip">+1h · 进入山地时间</span>'],
     pts: [["Las Vegas", "Bellagio Fountains, Las Vegas"], ["Kolob Canyons", "Kolob Canyons Visitor Center"], ["Springdale 午餐", "Springdale, UT"], ["Riverside Walk", "Temple of Sinawava, Zion National Park"], ["Emerald Pools", "Zion Lodge, Zion National Park"], ["Canyon Junction 日落", "Canyon Junction Bridge, Zion National Park"], ["Hurricane 买菜", "Lin's Fresh Market, 1120 W State St, Hurricane, UT"], ["Zion Oasis Rentals", "Zion Oasis Rentals, 486 E 800 N, Hurricane, UT"], ["Zion Canyon Hot Springs", "Zion Canyon Hot Springs, 202 W 300 S, La Verkin, UT"]],
     slots: [
-      { t: "06:45", k: "move", name: "离开拉斯维加斯，走 I-15 北上", meta: "约 2 小时 · 进入犹他后拨快 1 小时", note: "这个方案不绕火焰谷，换成顺路的 Kolob Canyons，把下午留给锡安主峡谷。", cafes: [{"n": "Bouchon Bakery（Venetian）", "d": "Venetian 剧院附近的柜台据说 6:00 就开，可颂和早餐三明治带上车", "q": "Bouchon Bakery, Venetian, Las Vegas"}, {"n": "Sadelle's（Bellagio）", "d": "纽约贝果名店，坐下来吃；平日 6:00、周末 7:00 开门", "q": "Sadelle's, Bellagio, Las Vegas"}, {"n": "Eggslut（Cosmopolitan）", "d": "有名的鸡蛋汉堡，7:00 开门，排队可能久", "q": "Eggslut, Cosmopolitan, Las Vegas"}] },
+      { t: "06:45", k: "move", tz: "进犹他 · 手表 +1h，之后都是山地时间", name: "离开拉斯维加斯，走 I-15 北上", meta: "约 2 小时 · 进入犹他后拨快 1 小时", note: "这个方案不绕火焰谷，换成顺路的 Kolob Canyons，把下午留给锡安主峡谷。", cafes: [{"n": "Bouchon Bakery（Venetian）", "d": "Venetian 剧院附近的柜台据说 6:00 就开，可颂和早餐三明治带上车", "q": "Bouchon Bakery, Venetian, Las Vegas"}, {"n": "Sadelle's（Bellagio）", "d": "纽约贝果名店，坐下来吃；平日 6:00、周末 7:00 开门", "q": "Sadelle's, Bellagio, Las Vegas"}, {"n": "Eggslut（Cosmopolitan）", "d": "有名的鸡蛋汉堡，7:00 开门，排队可能久", "q": "Eggslut, Cosmopolitan, Las Vegas"}] },
       { t: "09:45", k: "hike", name: "Kolob Canyons 景观道路 · Timber Creek Overlook", meta: "5 mi 景观道路 + 步道 1 mi 往返 · 约 1 小时", note: "锡安西北角，就在 I-15 的 40 号出口。下雪时这条路可能临时封闭。", at: "trail/us/utah/timber-creek-overlook-trail--2", g: "Kolob Canyons Visitor Center" },
       { t: "10:50", k: "move", name: "经 La Verkin 开往 Springdale", meta: "约 1 小时", note: "会路过今晚住的 Hurricane 北边。" },
       { t: "12:00", k: "meal", name: "午餐：Springdale", g: "Springdale, UT", eats: [{"n": "Oscar's Cafe", "d": "Springdale 最受欢迎的店之一，Tex-Mex 和汉堡", "q": "Oscar's Cafe, Springdale, UT"}, {"n": "Zion Canyon Brew Pub", "d": "公园南门口的精酿酒馆，汉堡，户外座位能看到峡谷", "q": "Zion Canyon Brew Pub, Springdale, UT"}, {"n": "Whiptail Grill", "d": "墨西哥融合菜，小店", "q": "Whiptail Grill, Springdale, UT"}, {"n": "Camp Outpost", "d": "简单快餐，网上写每天 11:00–20:00", "q": "Camp Outpost, Springdale, UT"}] },
@@ -1025,7 +1032,7 @@ const B_DAYS = [D20, D21, D22, D23, D25,
     leg: ['<span class="shield">US-89</span>', '<span class="shield">I-15</span>', '<span>≈275 mi · 车程约 4h30m</span>', '<span class="tzchip">−1h 回太平洋时间 · 回多伦多 +3h</span>'],
     pts: [["Page", "Page, AZ"], ["LAS 还车", "Harry Reid International Airport"]],
     slots: [
-      { t: "07:30", k: "move", name: "从 Page 出发（山地时间），经 Kanab、St. George 走 I-15", meta: "约 4h30m", note: "进入内华达后拨慢 1 小时，到拉斯维加斯 ≈11:00 太平洋时间。胡佛水坝已经在 Day 4 去过。", cafes: [{"n": "Hot N Sweet Coffee & Donut", "d": "现做甜甜圈，买了路上吃", "q": "Hot N Sweet Coffee and Donut Shop, 36 S Lake Powell Blvd, Page, AZ"}, {"n": "LP Espresso", "d": "镇上公认最好的咖啡", "q": "LP Espresso, 612 N Navajo Dr, Page, AZ"}] },
+      { t: "07:30", k: "move", tz: "进内华达 · 手表 −1h", name: "从 Page 出发（山地时间），经 Kanab、St. George 走 I-15", meta: "约 4h30m", note: "进入内华达后拨慢 1 小时，到拉斯维加斯 ≈11:00 太平洋时间。胡佛水坝已经在 Day 4 去过。", cafes: [{"n": "Hot N Sweet Coffee & Donut", "d": "现做甜甜圈，买了路上吃", "q": "Hot N Sweet Coffee and Donut Shop, 36 S Lake Powell Blvd, Page, AZ"}, {"n": "LP Espresso", "d": "镇上公认最好的咖啡", "q": "LP Espresso, 612 N Navajo Dr, Page, AZ"}] },
       { t: "11:45", k: "meal", name: "午餐 + 加满油：机场附近", note: "还车前把油加满，机场旁边的加油站很贵。" },
       { t: "12:45", k: "move", name: "LAS 租车中心还车，坐接驳车到航站楼", meta: "留 30–45 分钟", g: "Harry Reid International Airport" },
       { t: "13:30", k: "move", name: "托运行李、过安检", meta: "建议订 15:30 以后的航班，起飞前约 2 小时到航站楼", note: "LAS → YYZ 直飞约 4h20m，15:30 起飞当晚 23 点左右到多伦多。" }
@@ -1098,11 +1105,11 @@ const A_LAS_LAST = { d: "29", title: "Williams → 66 号公路 → 拉斯维加
     { t: "07:15", k: "meal", name: "早餐：Williams（66 号公路老镇），加满油", meta: "约 45 分钟 · 日出 ≈07:35", g: "Williams, AZ", eats: [{"n": "Pine Country Restaurant", "d": "66 号公路上的老牌家常餐馆，美式早餐和自制派出名，6:30 或 7:00 开门", "q": "Pine Country Restaurant, 107 N Grand Canyon Blvd, Williams, AZ"}, {"n": "Anna's Grand Canyon Coffee & Cafe", "d": "分量大，肉桂葡萄干吐司有名", "q": "Grand Canyon Coffee and Cafe, Williams, AZ"}] },
     { t: "08:00", k: "move", name: "I-40 西行", meta: "到 Seligman 约 45 分钟", note: "出发前查 az511.gov，Williams 一段海拔约 2,000 m，往西过了 Seligman 就低了。" },
     { t: "08:45", k: "sight", name: "Seligman · 66 号公路老街", meta: "约 20 分钟", note: "66 号公路保存最完整的小镇之一，老加油站和复古招牌，就在 I-40 的 123 号出口旁。", g: "Seligman, AZ" },
-    { t: "09:05", k: "move", name: "I-40 到 Kingman，转 US-93 北上去拉斯维加斯", meta: "约 2h45m · 进入内华达拨慢 1 小时", note: "会经过胡佛水坝旁边的大桥（Day 4 早上已经去过）。", g: "Kingman, AZ" },
+    { t: "09:05", k: "move", tz: "进内华达 · 手表 −1h", name: "I-40 到 Kingman，转 US-93 北上去拉斯维加斯", meta: "约 2h45m · 进入内华达拨慢 1 小时", note: "会经过胡佛水坝旁边的大桥（Day 4 早上已经去过）。", g: "Kingman, AZ" },
     { t: "10:50", k: "move", name: "LAS 租车中心还车（先加满油），坐接驳车到航站楼", meta: "太平洋时间 · 留 30–45 分钟", g: "Harry Reid International Airport" },
     { t: "11:35", k: "move", name: "托运行李、过安检", meta: "起飞前约 3 小时到航站楼" },
     { t: "12:15", k: "meal", name: "午餐：航站楼里（过安检后）" },
-    { t: "14:35", k: "move", name: "Porter 直飞回多伦多", meta: "14:35 → 21:52 · 约 4h20m", note: "12/27 这班 Porter 已涨到约 CA$1,092；晚上 Air Canada 23:50 的红眼直飞只要约 CA$530（次日 07:10 到）。Air Canada 12:20 的直飞赶不上。晚饭在飞机上或落地后吃。见下方「回程机场对比」。" }
+    { t: "14:35", k: "move", tz: "落地是多伦多时间 · +3h", name: "Porter 直飞回多伦多", meta: "14:35 → 21:52 · 约 4h20m", note: "12/27 这班 Porter 已涨到约 CA$1,092；晚上 Air Canada 23:50 的红眼直飞只要约 CA$530（次日 07:10 到）。Air Canada 12:20 的直飞赶不上。晚饭在飞机上或落地后吃。见下方「回程机场对比」。" }
   ], stay: null };
 const B_PHX_LAST = { d: "28", title: "Page → Flagstaff → 凤凰城 ✈ 多伦多",
   leg: ['<span class="shield">US-89</span>', '<span class="shield">I-17</span>', '<span>≈280 mi · 车程约 4h30m</span>', '<span class="tzchip">回多伦多 +2h</span>'],
@@ -1114,7 +1121,7 @@ const B_PHX_LAST = { d: "28", title: "Page → Flagstaff → 凤凰城 ✈ 多�
     { t: "10:30", k: "move", name: "PHX 租车中心还车，坐 Sky Train 到航站楼", meta: "留 30–45 分钟", g: "Phoenix Sky Harbor International Airport" },
     { t: "11:15", k: "move", name: "托运行李、过安检", meta: "起飞前约 2 小时到航站楼" },
     { t: "12:00", k: "meal", name: "午餐：航站楼里（过安检后）" },
-    { t: "13:40", k: "move", name: "Air Canada Rouge 直飞回多伦多", meta: "13:40 → 19:45 · 约 4h05m" }
+    { t: "13:40", k: "move", tz: "落地是多伦多时间 · +2h", name: "Air Canada Rouge 直飞回多伦多", meta: "13:40 → 19:45 · 约 4h05m" }
   ], stay: null };
 const A_D8 = A_DAYS[A_DAYS.length - 2];
 const A_D8_LAS = Object.assign({}, A_D8, {
@@ -1732,6 +1739,19 @@ function renderFlightsNow() {
      <a class="bk" href="${flightUrl(home, "YYZ", end)}" target="_blank" rel="noopener">查回程 ↗</a>`;
 }
 
+// Time-zone change of a day, read from its leg chip (null when the clock does not change).
+function dayTz(day) {
+  const m = day.leg.join("").match(/tzchip">([^<]*)</);
+  if (!m) return null;
+  return m[1].includes("同为 MST") ? "进亚利桑那 · 时间不变" : m[1].replace(" · ", " ");
+}
+function renderTzNote() {
+  const el = document.getElementById("tz-note");
+  const steps = P.days.map((d, i) => [i, dayTz(d)]).filter(x => x[1])
+    .map(([i, t]) => `<li><b>${fmtDate(dayIso(i))}</b>${t}</li>`).join("");
+  el.innerHTML = `<b>🕐 时区变化</b>（行程里的时间都是当地时间，手机会自动跳）<ul>${steps}</ul>
+    <small>12 月不用夏令时：加州和内华达是太平洋时间（比多伦多慢 3h），犹他、亚利桑那和纳瓦霍保留地（纪念碑谷、羚羊谷）都是山地时间（比多伦多慢 2h），所以进亚利桑那以后不再变。只有胡佛水坝坝顶对岸属于亚利桑那，手机可能会跳 1 小时，不用管。</small>`;
+}
 function renderDays() {
   mapTargets = {};
   let mid = 0;
@@ -1746,7 +1766,9 @@ function renderDays() {
   logEl.innerHTML = allItem + P.days.map((day, i) => {
     const iso = dayIso(i), wd = toDate(iso).getDay();
     const alerts = dayAlerts(day, iso);
+    const tzc = dayTz(day);
     const tags = (day.isNew ? '<span class="htag new">新增</span>' : "") +
+      (tzc ? `<span class="htag tz">🕐 ${tzc}</span>` : "") +
       alerts.map(a => `<span class="htag${a.warn ? " warn" : ""}">${a.tag}</span>`).join("");
     const slots = day.slots.map(s => {
       const parts = [];
@@ -1762,7 +1784,7 @@ function renderDays() {
       return `<li class="slot ${s.k}${s.hl ? " hl" : ""}${pic ? " has-pic" : ""}">
         <span class="tm">${s.t}</span>
         <div class="what">
-          <div class="title"><span class="kind">${KIND[s.k]}</span>${s.name}${slotType(s) ? `<span class="tp">${slotType(s)}</span>` : ""}</div>
+          <div class="title"><span class="kind">${KIND[s.k]}</span>${s.name}${slotType(s) ? `<span class="tp">${slotType(s)}</span>` : ""}${s.tz ? `<span class="tzchip slot-tz">🕐 ${s.tz}</span>` : ""}</div>
           ${meta ? `<div class="meta">${meta}</div>` : ""}
           ${s.note ? `<div class="note">${s.note}</div>` : ""}
           ${s.eats ? `<ul class="eats"><li class="eh">附近可选的餐厅（营业时间以 Google 地图为准）</li>${s.eats.map(e => `<li><a href="${gmapsSearch(e.q)}" target="_blank" rel="noopener">${e.n} ↗</a><span>${e.d}</span></li>`).join("")}</ul>` : ""}
@@ -1866,6 +1888,7 @@ function render(key, keepView) {
   renderStops();
   renderParks();
   renderDays();
+  renderTzNote();
   renderLodging();
   renderBudget();
   renderFlightsNow();
