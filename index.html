@@ -272,7 +272,8 @@ td small { display: block; color: var(--muted); font-size: 12px; line-height: 1.
 .picked { display: inline-block; font-size: 11px; font-weight: 600; color: #fff; background: var(--trail); border-radius: 4px; padding: 1px 6px; margin-right: 6px; vertical-align: 1px; }
 a.stay-name { font-weight: 600; }
 .picked.booked { background: var(--accent); }
-a.bk-order { font-size: 12px; font-weight: 600; white-space: nowrap; margin-left: 6px; }
+tr.is-booked td { background: var(--accent-soft); }
+tr.is-booked td:first-child { box-shadow: inset 4px 0 0 var(--accent); }
 
 /* Road log */
 .log { list-style: none; margin: 0; padding: 0; display: grid; }
@@ -456,7 +457,7 @@ a.bk-order { font-size: 12px; font-weight: 600; white-space: nowrap; margin-left
 
 <section aria-labelledby="lodging-h">
   <h2 id="lodging-h">住宿</h2>
-  <p class="sec-lede">标着「已选」的住处，点名字直接打开选好的房源页面，日期跟着出发日期变。每晚的入住和退房日期都已经填进右边 Booking.com（酒店）和 Airbnb（整套房子）的搜索链接，方便再比一比。每晚都附 Expedia 链接；点「Expedia 比价」可以看同一晚的其他选项和价格。下面的筛选条件已经加在链接里，打开后可以在网站上取消。改一下人数和房间数，链接会跟着更新。4 个人建议优先看 Airbnb：一套 2 卧 2 卫通常比两间酒店房便宜，还能做早餐；死亡谷园内和 Tusayan 没有整套出租，订两张 Queen 床的酒店房。</p>
+  <p class="sec-lede">标着「已订」、整行高亮的是已经订好的；标着「已选」的是选好还没订的。点名字直接打开房源页面，日期跟着出发日期变。每晚的入住和退房日期都已经填进右边 Booking.com（酒店）和 Airbnb（整套房子）的搜索链接，方便再比一比。每晚都附 Expedia 链接；点「Expedia 比价」可以看同一晚的其他选项和价格。下面的筛选条件已经加在链接里，打开后可以在网站上取消。改一下人数和房间数，链接会跟着更新。4 个人建议优先看 Airbnb：一套 2 卧 2 卫通常比两间酒店房便宜，还能做早餐；死亡谷园内和 Tusayan 没有整套出租，订两张 Queen 床的酒店房。</p>
   <div class="filters" aria-label="住宿链接里已加的筛选条件">
     <div class="frow"><span class="fsite">Booking.com</span><span class="fchip">评分 8+</span><span class="fchip">每晚 ≤ CA$500</span><span class="fchip">加元结算</span><span class="fchip">🅿 免费停车</span></div>
     <div class="frow"><span class="fsite">Expedia</span><span class="fchip">加元结算</span><span class="fchip">已选的酒店直接筛出这一家</span></div>
@@ -1057,8 +1058,8 @@ const PLANS = {
     stops: [["LA", "洛杉矶", "Hollywood, Los Angeles, CA", 11], ["1", "死亡谷", "Furnace Creek, Death Valley, CA", 9], ["2", "拉斯维加斯", "Las Vegas Strip, NV", 12], ["3", "锡安", "Zion National Park, UT", 11], ["4", "布莱斯峡谷", "Sunset Point, Bryce Canyon", 12], ["5", "马蹄湾", "Horseshoe Bend, Page, AZ", 13], ["6", "纪念碑谷", "Monument Valley Navajo Tribal Park", 12], ["7", "大峡谷南缘", "Grand Canyon Village, AZ", 11], ["PHX", "凤凰城 PHX", "Phoenix Sky Harbor International Airport", 11]],
     lodging: LODGING_SHARED.slice(0, -1).concat([
       { in: "2026-12-23", out: "2026-12-24", where: "Paris Las Vegas（Bellagio 喷泉对面）", booked: { site: "Booking.com" }, hint: "已订：12/21 一晚，2 间房，Booking.com 总价约 CA$318（每间约 CA$159）。3655 Las Vegas Blvd S，在 Strip 中段，正对 Bellagio 喷泉，过马路就到；晚上 7 点左右才到。酒店有赌场。拉斯维加斯酒店的 resort fee 常常到店另收，看确认邮件里的总价含不含；自助停车按天收费", ss: "Las Vegas Strip, Las Vegas", pick: { site: "Booking.com", url: "https://www.booking.com/hotel/us/paris-las-vegas.html" } },
-      { in: "2026-12-24", out: "2026-12-26", where: "Hurricane · Zion Oasis Rentals", hint: "已选这家：住两晚，可以自己做饭。486 E 800 N，没有前台：入住前至少 24 小时联系房东拿门锁密码，16:00–22:00 入住，10:00 前退房。2 人订 Premium Studio Suite（1 张 Queen，要走楼梯），4 人订 Family Suite（1 Queen + 3 张单人床，可住 5 人）。每间都有厨房和带家具的露台，含自助早餐，免费停车，Expedia 评分 10 分。走路约 10 分钟到 Zion Canyon Hot Springs，离锡安南门约 35 分钟；Lin's Fresh Market 买菜开车约 5 分钟。到店收 $50 押金", ss: "Hurricane, Utah", pick: { site: "Expedia", url: "https://www.expedia.ca/Hurricane-Hotels-Zion-Oasis-Rentals.h105755657.Hotel-Information" } },
-      { in: "2026-12-26", out: "2026-12-27", where: "Page · Powell Driftwood Delight", hint: "已订：平安夜傍晚 6 点左右到，入住方式和门锁密码看 Airbnb 订单。2 卧 2 卫的一楼公寓，可住 6 人；厨房齐全，后院有烤架，有洗衣机和烘干机，自己的车位。离马蹄湾和羚羊谷都在 15 分钟车程内", ss: "Page, Arizona", pick: { site: "Airbnb", url: "https://www.airbnb.ca/rooms/39674406" }, booked: { site: "Airbnb", url: "https://www.airbnb.com/l/XSRZOUGL?s=67&unique_share_id=d2d2c816-5400-4b3c-9c4f-46c95f3c5d51" } },
+      { in: "2026-12-24", out: "2026-12-26", where: "Hurricane · Zion Oasis Rentals", hint: "已订：住两晚，可以自己做饭。486 E 800 N，没有前台：入住前至少 24 小时联系房东拿门锁密码，16:00–22:00 入住，10:00 前退房。2 人订 Premium Studio Suite（1 张 Queen，要走楼梯），4 人订 Family Suite（1 Queen + 3 张单人床，可住 5 人）。每间都有厨房和带家具的露台，含自助早餐，免费停车，Expedia 评分 10 分。走路约 10 分钟到 Zion Canyon Hot Springs，离锡安南门约 35 分钟；Lin's Fresh Market 买菜开车约 5 分钟。到店收 $50 押金", ss: "Hurricane, Utah", booked: { site: "Expedia" }, pick: { site: "Expedia", url: "https://www.expedia.ca/Hurricane-Hotels-Zion-Oasis-Rentals.h105755657.Hotel-Information" } },
+      { in: "2026-12-26", out: "2026-12-27", where: "Page · Powell Driftwood Delight", hint: "已订：平安夜傍晚 6 点左右到，入住方式和门锁密码看 Airbnb App 里的订单。2 卧 2 卫的一楼公寓，可住 6 人；厨房齐全，后院有烤架，有洗衣机和烘干机，自己的车位。离马蹄湾和羚羊谷都在 15 分钟车程内", ss: "Page, Arizona", pick: { site: "Airbnb", url: "https://www.airbnb.ca/rooms/39674406" }, booked: { site: "Airbnb" } },
       { in: "2026-12-27", out: "2026-12-28", where: "纪念碑谷 Goulding's Lodge", hint: "已选这家：圣诞节下午 3 点多到。公园入口对面的老旅馆，房间阳台正对那几座孤峰，第二天在阳台看日出；圣诞节附近只有酒店的 Stagecoach 餐厅营业，保留地内不卖酒", ss: "Monument Valley, Utah", pick: { site: "Booking.com", url: "https://www.booking.com/hotel/us/goulding-s-lodge.html" } },
       { in: "2026-12-28", out: "2026-12-29", where: "Flagstaff Look Out · 山坡上的独立 studio", hint: "已选这套：晚上 9 点左右到。Queen 床加一张沙发床，可住 4 人；有厨房、蒸汽淋浴，落地窗看 Flagstaff 景色，自己的车库。房子建在山坡上，进门要走台阶，行李多的话分两趟", ss: "Flagstaff, Arizona", pick: { site: "Airbnb", url: "https://www.airbnb.ca/rooms/654971902435424901" } }
     ]),
@@ -1078,8 +1079,8 @@ const PLANS = {
     route: [["LAX", "Los Angeles International Airport"], ["长滩", "Long Beach, CA"], ["Hollywood", "Hollywood, Los Angeles, CA"], ["Ridgecrest", "Ridgecrest, CA"], ["死亡谷", "Furnace Creek, Death Valley, CA"], ["拉斯维加斯", "Las Vegas Strip, NV"], ["锡安", "Springdale, UT"], ["布莱斯峡谷", "Sunset Point, Bryce Canyon"], ["马蹄湾", "Horseshoe Bend, Page, AZ"], ["LAS", "Harry Reid International Airport"]],
     stops: [["LA", "洛杉矶", "Hollywood, Los Angeles, CA", 11], ["1", "死亡谷", "Furnace Creek, Death Valley, CA", 9], ["2", "拉斯维加斯", "Las Vegas Strip, NV", 12], ["3", "锡安", "Zion National Park, UT", 11], ["4", "布莱斯峡谷", "Sunset Point, Bryce Canyon", 12], ["5", "马蹄湾", "Horseshoe Bend, Page, AZ", 13], ["LAS", "拉斯维加斯机场", "Harry Reid International Airport", 12]],
     lodging: LODGING_SHARED.concat([
-      { in: "2026-12-25", out: "2026-12-26", where: "Hurricane · Zion Oasis Rentals", hint: "已选这家：可以自己做饭。486 E 800 N，没有前台：入住前至少 24 小时联系房东拿门锁密码，16:00–22:00 入住，10:00 前退房。2 人订 Premium Studio Suite（1 张 Queen，要走楼梯），4 人订 Family Suite（1 Queen + 3 张单人床，可住 5 人）。每间都有厨房和带家具的露台，含自助早餐，免费停车，Expedia 评分 10 分。走路约 10 分钟到 Zion Canyon Hot Springs，离锡安南门约 35 分钟；Lin's Fresh Market 买菜开车约 5 分钟。到店收 $50 押金", ss: "Hurricane, Utah", pick: { site: "Expedia", url: "https://www.expedia.ca/Hurricane-Hotels-Zion-Oasis-Rentals.h105755657.Hotel-Information" } },
-      { in: "2026-12-26", out: "2026-12-28", where: "Page · Powell Driftwood Delight", hint: "已订（方案 B 住两晚，打开 Airbnb 订单确认第二晚 12/25 也包含在内）。平安夜傍晚到，入住方式和门锁密码看订单。2 卧 2 卫的一楼公寓，可住 6 人；厨房齐全，后院有烤架，有洗衣机和烘干机，自己的车位。离马蹄湾和羚羊谷都在 15 分钟车程内", ss: "Page, Arizona", pick: { site: "Airbnb", url: "https://www.airbnb.ca/rooms/39674406" }, booked: { site: "Airbnb", url: "https://www.airbnb.com/l/XSRZOUGL?s=67&unique_share_id=d2d2c816-5400-4b3c-9c4f-46c95f3c5d51" } }
+      { in: "2026-12-25", out: "2026-12-26", where: "Hurricane · Zion Oasis Rentals", hint: "已订（12/22–12/24 两晚，方案 B 只用到 12/23 这一晚）：可以自己做饭。486 E 800 N，没有前台：入住前至少 24 小时联系房东拿门锁密码，16:00–22:00 入住，10:00 前退房。2 人订 Premium Studio Suite（1 张 Queen，要走楼梯），4 人订 Family Suite（1 Queen + 3 张单人床，可住 5 人）。每间都有厨房和带家具的露台，含自助早餐，免费停车，Expedia 评分 10 分。走路约 10 分钟到 Zion Canyon Hot Springs，离锡安南门约 35 分钟；Lin's Fresh Market 买菜开车约 5 分钟。到店收 $50 押金", ss: "Hurricane, Utah", booked: { site: "Expedia" }, pick: { site: "Expedia", url: "https://www.expedia.ca/Hurricane-Hotels-Zion-Oasis-Rentals.h105755657.Hotel-Information" } },
+      { in: "2026-12-26", out: "2026-12-28", where: "Page · Powell Driftwood Delight", hint: "已订（方案 B 住两晚，在 Airbnb App 里确认第二晚 12/25 也包含在内）。平安夜傍晚到，入住方式和门锁密码看订单。2 卧 2 卫的一楼公寓，可住 6 人；厨房齐全，后院有烤架，有洗衣机和烘干机，自己的车位。离马蹄湾和羚羊谷都在 15 分钟车程内", ss: "Page, Arizona", pick: { site: "Airbnb", url: "https://www.airbnb.ca/rooms/39674406" }, booked: { site: "Airbnb" } }
     ]),
     parks: [PARK.griffith, PARK.deva, PARK.redrock, PARK.hoover,
       Object.assign({}, PARK.zion, { date: "12/25–12/26" }),
@@ -1707,16 +1708,13 @@ function pickUrl(l) {
     ? l.pick.url + "?check_in=" + l.in + "&check_out=" + l.out + "&adults=" + a + "&children=" + c
     : l.pick.url + "?checkin=" + l.in + "&checkout=" + l.out + "&group_adults=" + a + "&group_children=" + c + "&no_rooms=" + r + "&selected_currency=CAD";
 }
-// Link to the booking itself (e.g. an Airbnb trip invitation), shown next to the stay name.
-const bookedLink = l => l.booked && l.booked.url
-  ? ` <a class="bk-order" href="${l.booked.url}" target="_blank" rel="noopener" title="打开 ${l.booked.site} 上的订单（要登录）">${l.booked.site} 订单 ↗</a>` : "";
 function renderLodging() {
   document.getElementById("lodging").innerHTML = P.lodging.map(lodgingAt).map(l => `
-    <tr>
+    <tr${l.booked ? ' class="is-booked"' : ""}>
       <td class="num">${fmtDate(l.in)}</td>
       <td class="num">${fmtDate(l.out)}</td>
       <td class="num">${nights(l.in, l.out)}</td>
-      <td>${l.pick ? `<span class="picked${l.booked ? " booked" : ""}">${l.booked ? "已订" : "已选"}</span><a class="stay-name" href="${pickUrl(l)}" target="_blank" rel="noopener" title="打开已选的 ${l.pick.site} 房源">${l.where} ↗</a>` : l.where}${bookedLink(l)}<small>${l.hint}</small>${cmpHtml(l)}</td>
+      <td>${l.pick ? `<span class="picked${l.booked ? " booked" : ""}">${l.booked ? "已订" : "已选"}</span><a class="stay-name" href="${pickUrl(l)}" target="_blank" rel="noopener" title="打开已选的 ${l.pick.site} 房源">${l.where} ↗</a>` : l.where}<small>${l.hint}</small>${cmpHtml(l)}</td>
       <td><a class="bk" href="${bookingUrl(l)}" target="_blank" rel="noopener">Booking.com ↗</a></td>
       <td><a class="bk" href="${airbnbUrl(l)}" target="_blank" rel="noopener">Airbnb ↗</a></td>
       <td><a class="bk" href="${expediaUrl(l)}" target="_blank" rel="noopener">Expedia ↗</a></td>
@@ -1779,7 +1777,7 @@ function renderDays() {
     if (day.stay !== null) {
       const l = lodgingAt(P.lodging[day.stay]);
       stay = l.pick
-        ? `<div class="stay">今晚住：<b><a class="stay-name" data-stay-pick="${day.stay}" target="_blank" rel="noopener" title="打开已选的 ${l.pick.site} 房源">${l.where} ↗</a></b>${l.booked ? '<span class="picked booked">已订</span>' : ""}<span class="num">${fmtDate(l.in)} → ${fmtDate(l.out)} · ${nights(l.in, l.out)} 晚</span>${bookedLink(l)}</div>`
+        ? `<div class="stay">今晚住：<b><a class="stay-name" data-stay-pick="${day.stay}" target="_blank" rel="noopener" title="打开已选的 ${l.pick.site} 房源">${l.where} ↗</a></b>${l.booked ? '<span class="picked booked">已订</span>' : ""}<span class="num">${fmtDate(l.in)} → ${fmtDate(l.out)} · ${nights(l.in, l.out)} 晚</span></div>`
         : `<div class="stay">今晚住：<b>${l.where}</b><span class="num">${fmtDate(l.in)} → ${fmtDate(l.out)} · ${nights(l.in, l.out)} 晚</span><a data-stay="${day.stay}" target="_blank" rel="noopener">Booking.com 搜索 ↗</a></div>`;
     }
     return `<li class="dayitem" id="dcard-${i}" data-i="${i}">
